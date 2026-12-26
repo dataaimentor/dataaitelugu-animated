@@ -50,11 +50,11 @@ def validate_target(target: str, kind: str, asset_id: str):
     if p.suffix.lower() not in IMAGE_EXTS:
         raise ValueError(f"Image must use one of: {', '.join(sorted(IMAGE_EXTS))}")
     if kind == "character":
-        if len(p.parts) < 6 or p.parts[:2] != ("characters", "village"):
+        if len(p.parts) < 5 or p.parts[:2] != ("characters", "village"):
             raise ValueError("Character assets must be under characters/village/<ID-name>/...")
         folder = p.parts[2]
     else:
-        if len(p.parts) < 6 or p.parts[:2] != ("environments", "village"):
+        if len(p.parts) < 5 or p.parts[:2] != ("environments", "village"):
             raise ValueError("Scene assets must be under environments/village/<ID-name>/...")
         folder = p.parts[2]
     if not folder.startswith(asset_id.lower() + "-"):
