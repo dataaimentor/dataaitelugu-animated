@@ -9,7 +9,7 @@ Six short comedy reels. A night bus runs from Srikakulam to Tirupati; at every s
 | p3 | పోలవరం | చిన్న with his oar | Polavaram / Godavari | Why is the trunk so light? |
 | p4 | విజయవాడ | కిరణ్, live vlogger | Krishna / Bezawada | Why does he never remove the cap? |
 | p5 | ఒంగోలు | కోటయ్య with a rope | Prakasam | Everyone now suspects the trunk |
-| p6 | తిరుపతి | ఓబులేసు | Rayalaseema | The reveal |
+| p6 | తిరుపతి | ఓబులేసు, who silently watched since Ongole | Rayalaseema | The reveal |
 
 Post one a day, in order. In each caption, name the next stop and ask people to guess what is in the trunk.
 

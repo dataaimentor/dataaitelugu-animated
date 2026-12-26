@@ -2,13 +2,13 @@
   "title": "తిరుపతి బస్సు",
   "slug": "01-tirupati-bus",
   "cast": {
-    "appalanna": {"voice": "te_m_elder", "pitch": 1.0},
-    "bhavani":   {"voice": "te_f_firm", "pitch": 0},
-    "satyavati": {"voice": "te_f_lively", "pitch": 0.5},
-    "chinna":    {"voice": "te_m_young", "pitch": 1.5},
-    "kiran":     {"voice": "te_m_urban", "pitch": 0.5},
-    "kotaiah":   {"voice": "te_m_farmer", "pitch": -1.0},
-    "obulesu":   {"voice": "te_m_deep", "pitch": -2.5}
+    "appalanna": {"voice": "te_m_elder", "pitch": 1.0, "speed": 1.06},
+    "bhavani":   {"voice": "te_f_firm", "pitch": 0, "speed": 1.08},
+    "satyavati": {"voice": "te_f_lively", "pitch": 0.5, "speed": 1.1},
+    "chinna":    {"voice": "te_m_young", "pitch": 1.5, "speed": 1.1},
+    "kiran":     {"voice": "te_m_urban", "pitch": 0.5, "speed": 1.14},
+    "kotaiah":   {"voice": "te_m_farmer", "pitch": -1.0, "speed": 1.05},
+    "obulesu":   {"voice": "te_m_deep", "pitch": -2.5, "speed": 1.06}
   },
   "music": {
     "p1": {"bpm": 104, "scale": "khamas", "key": 62, "lead": 111, "style": "folk"},
@@ -25,7 +25,7 @@
       ["bhavani", "సరే, మరి పెట్టెకి టికెట్టు?"],
       ["appalanna", "ఏటీ! పెట్టెకి టికెట్టేటి? అదేటి, మనిసా?"],
       ["bhavani", "అసలు ఇందులో ఏముంది తాతా? బంగారమా?"],
-      ["appalanna", "అంతకన్నా ఎక్కువే తల్లీ! ఇరవై ఏళ్లు దాసినాను!"]
+      ["appalanna", "అంతకన్నా ఎక్కువే తల్లీ! ఇరవై ఏళ్ల నుంచి దాసినాను!"]
     ],
     "p2": [
       ["satyavati", "ఆయ్! బాబాయ్ గారూ, బాగున్నారా అండీ? కాస్త జరగండి!"],

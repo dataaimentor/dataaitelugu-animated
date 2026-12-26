@@ -14,9 +14,9 @@ def load(path):
     x, r = sf.read(path, dtype="float32", always_2d=True); x = x.mean(1)
     if r != SR: from scipy.signal import resample_poly; x = resample_poly(x, SR // 1000, r // 1000)
     return x.astype(np.float32)
-def voice(path, semis):
+def voice(path, semis, speed=1.):
     f = 2 ** (semis / 12); o = tempfile.mktemp(suffix=".wav")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-af", f"aresample=48000,asetrate={int(48000 * f)},aresample=48000,atempo={1 / f:.5f},highpass=f=75,equalizer=f=3000:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90", o], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-af", f"aresample=48000,asetrate={int(48000 * f)},aresample=48000,atempo={speed / f:.5f},highpass=f=75,equalizer=f=3000:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90", o], check=True)
     x = load(o); os.remove(o); e = envelope(x, 100); k = np.where(e > .04 * e.max())[0]; a, b = max(0, k[0] - 4) * SR // 100, (k[-1] + 9) * SR // 100; x = x[a:b]
     act = np.abs(x) > .02 * np.abs(x).max(); return np.tanh(x / (np.sqrt((x[act] ** 2).mean()) + 1e-6) * .17 * 1.15) / 1.15
 def envelope(x, fps):
@@ -31,7 +31,7 @@ def plan(story, part):
     for i, b in enumerate(D["parts"][part]):
         b = dict(b); b["t0"] = t; d = b.get("pre", .12)
         if "l" in b:
-            who, txt = st["lines"][part][b["l"] - 1]; take = D.get("takes", {}).get(f"{part}_{b['l']}", 1); x = voice(f"{story}/voices/{part}_{b['l']}_t{take}.wav", st["cast"][who]["pitch"])
+            who, txt = st["lines"][part][b["l"] - 1]; take = D.get("takes", {}).get(f"{part}_{b['l']}", 1); x = voice(f"{story}/voices/{part}_{b['l']}_t{take}.wav", st["cast"][who]["pitch"], st["cast"][who].get("speed", 1.) * b.get("speedup", 1.))
             b.update(who=who, text=txt, wav=x, v0=t + d); d += len(x) / SR + b.get("post", .22)
         b["dur"] = b.get("dur", d); t += b["dur"]; beats.append(b)
     return st, D, beats, t
