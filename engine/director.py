@@ -239,7 +239,7 @@ class Film:
 FILM = None
 def _init(f): global FILM; FILM = f; f.open()
 def _run(a):
-    lo, hi, out = a; p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "1", out], stdin=subprocess.PIPE)
+    lo, hi, out = a; p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-threads", "1", out], stdin=subprocess.PIPE)
     for i in range(lo, hi): p.stdin.write(FILM.frame(i).tobytes())
     p.stdin.close(); p.wait(); return out
 

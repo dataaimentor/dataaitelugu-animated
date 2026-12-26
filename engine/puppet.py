@@ -42,7 +42,7 @@ class Puppet:
         """ex: 7 expression values; gaze (-1..1, -1..1); blink 0-1; talk 0-1 mouth opening; rnd 0-1 = rounder 'o' mouth"""
         bi, bo, wide, lid, smile, jaw, _ = ex; x0, y0, x1, y1 = s.box; r = s.r; k = r["k"]
         P = s.im[y0:y1, x0:x1].copy()
-        if bi > 0: bi = bi * r.get("browgain", 1)                 # characters painted with sad brows need a stronger frown
+        if bi > 0: bi = min(bi * r.get("browgain", 1), 14)                 # characters painted with sad brows need a stronger frown
         for e in s.eyes:
             m = e["mask"][..., None]; pc, pr = e["p"], e["pr"]
             gx, gy = gaze[0] * e["r"][0] * .42, gaze[1] * e["r"][1] * .4
