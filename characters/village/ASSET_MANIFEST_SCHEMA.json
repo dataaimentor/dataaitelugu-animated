@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "required": [
+    "character_id",
+    "asset_type",
+    "version",
+    "approval_status",
+    "source_reference",
+    "created_at"
+  ],
+  "properties": {
+    "character_id": {
+      "type": "string",
+      "pattern": "^VIL-[0-9]{3}$"
+    },
+    "asset_type": {
+      "enum": [
+        "master",
+        "expression",
+        "pose",
+        "age_variant",
+        "outfit",
+        "turnaround",
+        "environment"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v[0-9]{3}$"
+    },
+    "approval_status": {
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "rejected"
+      ]
+    },
+    "source_reference": {
+      "type": "string"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "seed": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
