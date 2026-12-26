@@ -1,0 +1,44 @@
+name: Validate character assets
+on:
+  pull_request:
+    paths:
+      - 'characters/**'
+      - 'environments/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate image files and manifests
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          from PIL import Image
+          roots = [pathlib.Path('characters/village')]
+          errors=[]
+          count=0
+          for root in roots:
+              for p in root.rglob('*'):
+                  if p.suffix.lower() in {'.png','.jpg','.jpeg','.webp'}:
+                      try:
+                          with Image.open(p) as im:
+                              im.verify()
+                          count += 1
+                      except Exception as e:
+                          errors.append(f'{p}: invalid image: {e}')
+                  if p.name.endswith('.manifest.json'):
+                      try:
+                          data=json.loads(p.read_text())
+                          for key in ('character_id','asset_type','version','approval_status'):
+                              if key not in data: errors.append(f'{p}: missing {key}')
+                      except Exception as e: errors.append(f'{p}: invalid manifest: {e}')
+          print(f'Validated {count} image files')
+          if errors:
+              print('\\n'.join(errors)); sys.exit(1)
+          PY
