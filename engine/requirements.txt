@@ -1,0 +1,7 @@
+numpy
+scipy
+soundfile
+mido
+opencv-python-headless
+# only for recording voices:
+# omnivoice torch

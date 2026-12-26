@@ -1,0 +1,12 @@
+{
+ "main": "room",
+ "plates": {"room": "room.png"},
+ "views": {"two": [0.5, 0.4, 1.2, 0], "mid": [0.4, 0.4, 1.5, 0], "cu": [0.7, 0.4, 1.75, 0], "ecu": [0.7, 0.4, 1.9, 0]},
+ "marks": {"two": [[275, 850], [800, 900]], "mid": [540, 860], "cu": [540, 1130], "ecu": [540, 1830]},
+ "cast": {"hero": {"two": 1.0, "mid": 1.35, "cu": 1.85, "ecu": 2.4}},
+ "props": {}, "caption_y": 1450, "takes": {},
+ "parts": {"p1": [
+   {"shot": "still:room", "dur": 2.2, "title": 1, "amb": "crickets", "sfx": [["whoosh", 0.2]]},
+   {"shot": "cu:hero", "l": 1, "a": {"hero": {"e": "happy", "e2": "shock", "t2": 1.0, "m": ["hop"]}}, "sfx": [["boing", 1.0]]}
+ ]}
+}

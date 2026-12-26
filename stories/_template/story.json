@@ -1,0 +1,7 @@
+{
+  "title": "కథ పేరు",
+  "slug": "00-template",
+  "cast": {"hero": {"voice": "te_m_elder", "pitch": 0}},
+  "music": {"p1": {"bpm": 104, "scale": "khamas", "key": 62, "lead": 111, "style": "folk"}},
+  "lines": {"p1": [["hero", "నమస్కారం!"]]}
+}
