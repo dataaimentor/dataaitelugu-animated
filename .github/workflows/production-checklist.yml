@@ -1,0 +1,35 @@
+name: Prepare character Reel
+on:
+  workflow_dispatch:
+    inputs:
+      character_id:
+        description: Character ID (e.g. VIL-002)
+        required: true
+        type: string
+      job_file:
+        description: Job JSON path in dataaitelugu-video-engine
+        required: true
+        default: jobs/examples/village-tea-stall.json
+        type: string
+      notes:
+        description: Story or production notes
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify character and production prerequisites
+        env:
+          CHARACTER_ID: ${{ inputs.character_id }}
+          JOB_FILE: ${{ inputs.job_file }}
+        run: |
+          case "$CHARACTER_ID" in VIL-001|VIL-002|VIL-003|VIL-004|VIL-005|VIL-006|VIL-007|VIL-008) ;; *) echo "Unknown village character ID"; exit 1 ;; esac
+          test -f "characters/village/$(case "$CHARACTER_ID" in VIL-001) echo VIL-001-elderly-farmer;; VIL-002) echo VIL-002-tea-stall-owner;; VIL-003) echo VIL-003-milkman;; VIL-004) echo VIL-004-schoolteacher;; VIL-005) echo VIL-005-auto-driver;; VIL-006) echo VIL-006-woman-farmer;; VIL-007) echo VIL-007-cricket-teen;; VIL-008) echo VIL-008-sarpanch;; esac)/README.md"
+          echo "Preflight passed for $CHARACTER_ID. Next: submit the job to dataaitelugu-video-engine, render, QA and review the MP4 artifact."
+      - name: Publish workflow instructions
+        run: |
+          echo 'This workflow is a preflight only; it does not render or publish. Follow docs/END_TO_END_WORKFLOW.md.' >> "$GITHUB_STEP_SUMMARY"
