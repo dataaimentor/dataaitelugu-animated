@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "world": "village",
+  "locations": [
+    {
+      "id": "ENV-VIL-001",
+      "slug": "village-square-banyan",
+      "category": "public"
+    },
+    {
+      "id": "ENV-VIL-002",
+      "slug": "tea-stall-exterior",
+      "category": "shop"
+    },
+    {
+      "id": "ENV-VIL-003",
+      "slug": "tea-stall-interior",
+      "category": "shop"
+    },
+    {
+      "id": "ENV-VIL-004",
+      "slug": "paddy-fields",
+      "category": "agriculture"
+    },
+    {
+      "id": "ENV-VIL-005",
+      "slug": "farm-path-irrigation-bund",
+      "category": "agriculture"
+    },
+    {
+      "id": "ENV-VIL-006",
+      "slug": "traditional-house-courtyard",
+      "category": "home"
+    },
+    {
+      "id": "ENV-VIL-007",
+      "slug": "village-street",
+      "category": "street"
+    },
+    {
+      "id": "ENV-VIL-008",
+      "slug": "panchayat-office",
+      "category": "civic"
+    },
+    {
+      "id": "ENV-VIL-009",
+      "slug": "government-school",
+      "category": "education"
+    },
+    {
+      "id": "ENV-VIL-010",
+      "slug": "weekly-market",
+      "category": "commerce"
+    },
+    {
+      "id": "ENV-VIL-011",
+      "slug": "bus-stop",
+      "category": "transport"
+    },
+    {
+      "id": "ENV-VIL-012",
+      "slug": "village-pond-tank",
+      "category": "nature"
+    },
+    {
+      "id": "ENV-VIL-013",
+      "slug": "temple-street",
+      "category": "cultural"
+    },
+    {
+      "id": "ENV-VIL-014",
+      "slug": "hand-pump-water-point",
+      "category": "public"
+    },
+    {
+      "id": "ENV-VIL-015",
+      "slug": "cowshed-dairy-yard",
+      "category": "agriculture"
+    },
+    {
+      "id": "ENV-VIL-016",
+      "slug": "bullock-cart-road",
+      "category": "transport"
+    },
+    {
+      "id": "ENV-VIL-017",
+      "slug": "veranda-raised-platform",
+      "category": "home"
+    },
+    {
+      "id": "ENV-VIL-018",
+      "slug": "village-edge-hill-view",
+      "category": "nature"
+    }
+  ]
+}
