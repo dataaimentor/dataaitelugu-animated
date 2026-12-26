@@ -1,0 +1,62 @@
+name: Validate uploaded visual assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'characters/village/**/*.png'
+      - 'characters/village/**/*.jpg'
+      - 'characters/village/**/*.jpeg'
+      - 'characters/village/**/*.webp'
+      - 'environments/village/**/*.png'
+      - 'environments/village/**/*.jpg'
+      - 'environments/village/**/*.jpeg'
+      - 'environments/village/**/*.webp'
+  pull_request:
+    paths:
+      - 'characters/village/**'
+      - 'environments/village/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image validator
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Validate image files and manifests
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, sys
+          from PIL import Image
+          roots = [pathlib.Path('characters/village'), pathlib.Path('environments/village')]
+          errors=[]
+          count=0
+          for root in roots:
+              for p in root.rglob('*'):
+                  if p.suffix.lower() in {'.png','.jpg','.jpeg','.webp'}:
+                      try:
+                          with Image.open(p) as im:
+                              im.verify()
+                          count += 1
+                      except Exception as e:
+                          errors.append(f'{p}: invalid image: {e}')
+                  if p.name.endswith('.manifest.json'):
+                      try:
+                          data=json.loads(p.read_text())
+                          for key in ('asset_id','asset_kind','permanent_id','asset_type','sha256','approval_status'):
+                              if key not in data: errors.append(f'{p}: missing {key}')
+                          image_path = pathlib.Path(str(p)[:-len('.manifest.json')])
+                          if image_path.exists():
+                              actual=hashlib.sha256(image_path.read_bytes()).hexdigest()
+                              if actual != data.get('sha256'): errors.append(f'{p}: SHA-256 mismatch')
+                      except Exception as e:
+                          errors.append(f'{p}: invalid manifest: {e}')
+          print(f'Validated {count} image files')
+          if errors:
+              print('\\n'.join(errors)); sys.exit(1)
+          PY
